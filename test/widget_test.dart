@@ -1,0 +1,73 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import 'package:lab04_state/main.dart';
+
+void main() {
+  testWidgets('Home menu opens counter screen and increments correctly', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const MyApp());
+
+    expect(find.text('Lab 04 — State'), findsOneWidget);
+    expect(find.text('Part 2 — Counter'), findsOneWidget);
+    expect(find.text('Part 3 — Lifecycle'), findsOneWidget);
+    expect(find.text('Part 5 — To-Do List'), findsOneWidget);
+
+    await tester.tap(find.text('Part 2 — Counter'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('My Counter'), findsOneWidget);
+    expect(find.text('Press + to start!'), findsOneWidget);
+    expect(find.text('0'), findsOneWidget);
+    expect(find.text('1'), findsNothing);
+
+    await tester.tap(find.text('+'));
+    await tester.pump();
+
+    expect(find.text('Going up! 🚀'), findsOneWidget);
+    expect(find.text('0'), findsNothing);
+    expect(find.text('1'), findsOneWidget);
+  });
+
+  testWidgets('Home menu opens lifecycle screen and timer updates', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const MyApp());
+
+    await tester.tap(find.text('Part 3 — Lifecycle'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Lifecycle Demo'), findsOneWidget);
+    expect(find.text('Widget alive for:'), findsOneWidget);
+    expect(find.text('0 seconds'), findsOneWidget);
+
+    await tester.pump(const Duration(seconds: 1));
+
+    expect(find.text('1 seconds'), findsOneWidget);
+  });
+
+  testWidgets('Home menu opens todo screen and adds a task', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const MyApp());
+
+    await tester.tap(find.text('Part 5 — To-Do List'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('To-Do · 0 remaining'), findsOneWidget);
+    expect(find.text('No tasks yet! Add one above.'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField), 'Buy groceries');
+    await tester.tap(find.byIcon(Icons.add));
+    await tester.pump();
+
+    expect(find.text('Buy groceries'), findsOneWidget);
+    expect(find.text('To-Do · 1 remaining'), findsOneWidget);
+
+    await tester.tap(find.byType(Checkbox));
+    await tester.pump();
+
+    expect(find.text('To-Do · 0 remaining'), findsOneWidget);
+  });
+}
