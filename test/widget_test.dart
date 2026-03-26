@@ -13,6 +13,7 @@ void main() {
     expect(find.text('Part 2 — Counter'), findsOneWidget);
     expect(find.text('Part 3 — Lifecycle'), findsOneWidget);
     expect(find.text('Part 5 — To-Do List'), findsOneWidget);
+    expect(find.byIcon(Icons.home), findsOneWidget);
 
     await tester.tap(find.text('Part 2 — Counter'));
     await tester.pumpAndSettle();
@@ -95,5 +96,16 @@ void main() {
     await tester.pump();
 
     expect(find.text('To-Do · 0 remaining'), findsOneWidget);
+  });
+
+  testWidgets('Home icon button opens welcome screen', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const MyApp());
+
+    await tester.tap(find.byIcon(Icons.home));
+    await tester.pumpAndSettle();
+
+    expect(find.text('welcome to your new app'), findsOneWidget);
   });
 }

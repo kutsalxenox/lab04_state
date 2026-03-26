@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'screens/counter_screen.dart';
 import 'screens/lifecycle_screen.dart';
 import 'screens/todo_screen.dart';
+import 'screens/welcome_screen.dart';
 
 void main() => runApp(const MyApp());
 
@@ -57,6 +58,17 @@ class HomeMenu extends StatelessWidget {
                 ),
               ),
               child: const Text('Part 5 — To-Do List'),
+            ),
+            const SizedBox(height: 16),
+            ElevatedButton.icon(
+              onPressed: () => Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => const WelcomeScreen(),
+                ),
+              ),
+              icon: const Icon(Icons.home),
+              label: const Text('Home'),
             ),
           ],
         ),
