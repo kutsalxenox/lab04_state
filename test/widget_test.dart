@@ -28,6 +28,22 @@ void main() {
     expect(find.text('Going up! 🚀'), findsOneWidget);
     expect(find.text('0'), findsNothing);
     expect(find.text('1'), findsOneWidget);
+
+    for (var i = 0; i < 4; i++) {
+      await tester.tap(find.text('+'));
+      await tester.pump();
+    }
+
+    expect(find.text('5'), findsOneWidget);
+    expect(find.text('close to reach your target'), findsOneWidget);
+
+    for (var i = 0; i < 5; i++) {
+      await tester.tap(find.text('+'));
+      await tester.pump();
+    }
+
+    expect(find.text('10'), findsOneWidget);
+    expect(find.text('target met'), findsOneWidget);
   });
 
   testWidgets('Home menu opens lifecycle screen and timer updates', (

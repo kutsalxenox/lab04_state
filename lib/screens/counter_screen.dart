@@ -11,10 +11,22 @@ class _CounterScreenState extends State<CounterScreen> {
   int _count = 0;
   String _message = 'Press + to start!';
 
+  String _counterMessage({required bool increasing}) {
+    if (_count == 10) {
+      return 'target met';
+    }
+
+    if (_count == 5) {
+      return 'close to reach your target';
+    }
+
+    return increasing ? 'Going up! 🚀' : 'Going down 📉';
+  }
+
   void _increment() {
     setState(() {
       _count++;
-      _message = 'Going up! 🚀';
+      _message = _counterMessage(increasing: true);
     });
   }
 
@@ -24,7 +36,9 @@ class _CounterScreenState extends State<CounterScreen> {
         _count--;
       }
 
-      _message = _count == 0 ? 'Cannot go lower!' : 'Going down 📉';
+      _message = _count == 0
+          ? 'Cannot go lower!'
+          : _counterMessage(increasing: false);
     });
   }
 
