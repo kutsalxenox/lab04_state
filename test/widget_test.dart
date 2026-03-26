@@ -84,18 +84,34 @@ void main() {
 
     expect(find.text('To-Do · 0 remaining'), findsOneWidget);
     expect(find.text('No tasks yet! Add one above.'), findsOneWidget);
+    expect(find.text('0 out of 0 done'), findsOneWidget);
 
     await tester.enterText(find.byType(TextField), 'Buy groceries');
     await tester.tap(find.byIcon(Icons.add));
     await tester.pump();
 
-    expect(find.text('Buy groceries'), findsOneWidget);
-    expect(find.text('To-Do · 1 remaining'), findsOneWidget);
-
-    await tester.tap(find.byType(Checkbox));
+    await tester.enterText(find.byType(TextField), 'Study Flutter');
+    await tester.tap(find.byIcon(Icons.add));
     await tester.pump();
 
-    expect(find.text('To-Do · 0 remaining'), findsOneWidget);
+    await tester.enterText(find.byType(TextField), 'Read notes');
+    await tester.tap(find.byIcon(Icons.add));
+    await tester.pump();
+
+    expect(find.text('Buy groceries'), findsOneWidget);
+    expect(find.text('Study Flutter'), findsOneWidget);
+    expect(find.text('Read notes'), findsOneWidget);
+    expect(find.text('To-Do · 3 remaining'), findsOneWidget);
+    expect(find.text('0 out of 3 done'), findsOneWidget);
+
+    await tester.tap(find.byType(Checkbox).at(0));
+    await tester.pump();
+
+    await tester.tap(find.byType(Checkbox).at(1));
+    await tester.pump();
+
+    expect(find.text('To-Do · 1 remaining'), findsOneWidget);
+    expect(find.text('2 out of 3 done'), findsOneWidget);
   });
 
   testWidgets('Home icon button opens welcome screen', (

@@ -51,6 +51,8 @@ class _TodoScreenState extends State<TodoScreen> {
 
   int get _remaining => _todos.where((item) => !item.isDone).length;
 
+  int get _doneCount => _todos.where((item) => item.isDone).length;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -119,6 +121,19 @@ class _TodoScreenState extends State<TodoScreen> {
                       );
                     },
                   ),
+          ),
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(12),
+            color: Colors.grey.shade100,
+            child: Text(
+              '$_doneCount out of ${_todos.length} done',
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
           ),
         ],
       ),
