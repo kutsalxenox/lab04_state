@@ -61,6 +61,16 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
 
     expect(find.text('1 seconds'), findsOneWidget);
+
+    await tester.pump(const Duration(seconds: 59));
+
+    expect(find.text('60 seconds'), findsOneWidget);
+    expect(find.text('time to drink water'), findsOneWidget);
+
+    await tester.pump(const Duration(seconds: 60));
+
+    expect(find.text('120 seconds'), findsOneWidget);
+    expect(find.text('time to eat'), findsOneWidget);
   });
 
   testWidgets('Home menu opens todo screen and adds a task', (

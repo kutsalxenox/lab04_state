@@ -14,6 +14,18 @@ class _LifecycleScreenState extends State<LifecycleScreen> {
   int _seconds = 0;
   int _rebuilds = 0;
 
+  String get _reminderMessage {
+    if (_seconds >= 120) {
+      return 'time to eat';
+    }
+
+    if (_seconds >= 60) {
+      return 'time to drink water';
+    }
+
+    return '';
+  }
+
   @override
   void initState() {
     super.initState();
@@ -53,6 +65,16 @@ class _LifecycleScreenState extends State<LifecycleScreen> {
                 fontWeight: FontWeight.bold,
               ),
             ),
+            if (_reminderMessage.isNotEmpty) ...[
+              const SizedBox(height: 12),
+              Text(
+                _reminderMessage,
+                style: const TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ],
             const SizedBox(height: 20),
             Text(
               'build() called: $_rebuilds times',
