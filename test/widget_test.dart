@@ -189,4 +189,31 @@ void main() {
 
     expect(find.text('welcome to your new app'), findsOneWidget);
   });
+
+  testWidgets('Home screen asks for logout confirmation on back', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const MyApp());
+
+    await loginAsAdmin(tester);
+
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+
+    expect(find.text('Do you want to log out?'), findsOneWidget);
+
+    await tester.tap(find.text('Cancel'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Lab 04 — State'), findsOneWidget);
+
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.widgetWithText(ElevatedButton, 'Log out'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Username'), findsOneWidget);
+    expect(find.widgetWithText(ElevatedButton, 'Login'), findsOneWidget);
+  });
 }
