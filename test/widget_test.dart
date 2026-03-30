@@ -73,6 +73,7 @@ void main() {
     expect(find.text('Part 3 — Lifecycle'), findsOneWidget);
     expect(find.text('Part 5 — To-Do List'), findsOneWidget);
     expect(find.byIcon(Icons.home), findsOneWidget);
+    expect(find.text('(404)'), findsOneWidget);
 
     await tester.tap(find.text('Part 2 — Counter'));
     await tester.pumpAndSettle();
@@ -215,5 +216,18 @@ void main() {
 
     expect(find.text('Username'), findsOneWidget);
     expect(find.widgetWithText(ElevatedButton, 'Login'), findsOneWidget);
+  });
+
+  testWidgets('404 button opens page not found screen', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const MyApp());
+
+    await loginAsAdmin(tester);
+
+    await tester.tap(find.text('(404)'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('page not found'), findsOneWidget);
   });
 }

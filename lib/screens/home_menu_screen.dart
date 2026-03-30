@@ -77,6 +77,11 @@ class HomeMenuScreen extends StatelessWidget {
                 icon: const Icon(Icons.home),
                 label: const Text('Home'),
               ),
+              const SizedBox(height: 16),
+              ElevatedButton(
+                onPressed: () => Navigator.pushNamed(context, AppRouter.notFound),
+                child: const Text('(404)'),
+              ),
             ],
           ),
         ),

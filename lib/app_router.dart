@@ -4,6 +4,7 @@ import 'screens/counter_screen.dart';
 import 'screens/home_menu_screen.dart';
 import 'screens/lifecycle_screen.dart';
 import 'screens/login_screen.dart';
+import 'screens/not_found_screen.dart';
 import 'screens/todo_screen.dart';
 import 'screens/welcome_screen.dart';
 import 'services/auth_service.dart';
@@ -15,6 +16,7 @@ class AppRouter {
   static const String lifecycle = '/lifecycle';
   static const String todo = '/todo';
   static const String welcome = '/welcome';
+  static const String notFound = '/404';
 
   static const Set<String> _protectedRoutes = {
     home,
@@ -22,6 +24,7 @@ class AppRouter {
     lifecycle,
     todo,
     welcome,
+    notFound,
   };
 
   static Route<dynamic> onGenerateRoute(RouteSettings settings) {
@@ -73,6 +76,11 @@ class AppRouter {
         return MaterialPageRoute(
           builder: (_) => const WelcomeScreen(),
           settings: const RouteSettings(name: welcome),
+        );
+      case notFound:
+        return MaterialPageRoute(
+          builder: (_) => const NotFoundScreen(),
+          settings: const RouteSettings(name: notFound),
         );
       default:
         return MaterialPageRoute(
