@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../app_router.dart';
 import '../services/auth_service.dart';
-import '../main.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -49,7 +49,7 @@ class _LoginScreenState extends State<LoginScreen> {
       return;
     }
 
-    if (!_authService.authenticate(username: username, password: password)) {
+    if (!_authService.login(username: username, password: password)) {
       setState(() {
         _errorMessage = 'Invalid username or password';
       });
@@ -61,7 +61,7 @@ class _LoginScreenState extends State<LoginScreen> {
     });
 
     Navigator.of(context).pushAndRemoveUntil(
-      MaterialPageRoute(builder: (_) => const HomeMenu()),
+      AppRouter.onGenerateRoute(const RouteSettings(name: AppRouter.home)),
       (route) => false,
     );
   }

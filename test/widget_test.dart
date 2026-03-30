@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:lab04_state/app_router.dart';
 import 'package:lab04_state/main.dart';
+import 'package:lab04_state/services/auth_service.dart';
 
 Future<void> loginAsAdmin(WidgetTester tester) async {
   await tester.enterText(find.byType(TextField).at(0), 'admin');
@@ -11,6 +13,10 @@ Future<void> loginAsAdmin(WidgetTester tester) async {
 }
 
 void main() {
+  setUp(() {
+    const AuthService().logout();
+  });
+
   testWidgets('Login screen validates errors and authenticates user', (
     WidgetTester tester,
   ) async {
@@ -39,6 +45,20 @@ void main() {
 
     expect(find.text('Lab 04 — State'), findsOneWidget);
     expect(find.text('Login'), findsNothing);
+  });
+
+  testWidgets('Protected routes redirect unauthenticated users to login', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const MyApp());
+
+    final navigatorState = tester.state<NavigatorState>(find.byType(Navigator));
+    navigatorState.pushNamed(AppRouter.todo);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Username'), findsOneWidget);
+    expect(find.widgetWithText(ElevatedButton, 'Login'), findsOneWidget);
+    expect(find.text('To-Do · 0 remaining'), findsNothing);
   });
 
   testWidgets('Home menu opens counter screen and increments correctly', (
