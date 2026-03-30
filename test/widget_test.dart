@@ -74,6 +74,7 @@ void main() {
     expect(find.text('Part 5 — To-Do List'), findsOneWidget);
     expect(find.byIcon(Icons.home), findsOneWidget);
     expect(find.text('(404)'), findsOneWidget);
+    expect(find.text('Logout'), findsOneWidget);
 
     await tester.tap(find.text('Part 2 — Counter'));
     await tester.pumpAndSettle();
@@ -210,6 +211,25 @@ void main() {
 
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
+
+    await tester.tap(find.widgetWithText(ElevatedButton, 'Log out'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Username'), findsOneWidget);
+    expect(find.widgetWithText(ElevatedButton, 'Login'), findsOneWidget);
+  });
+
+  testWidgets('Visible logout button logs user out after confirmation', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const MyApp());
+
+    await loginAsAdmin(tester);
+
+    await tester.tap(find.text('Logout'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Do you want to log out?'), findsOneWidget);
 
     await tester.tap(find.widgetWithText(ElevatedButton, 'Log out'));
     await tester.pumpAndSettle();

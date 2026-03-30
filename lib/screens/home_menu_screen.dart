@@ -52,7 +52,15 @@ class HomeMenuScreen extends StatelessWidget {
         await _handleLogout(context);
       },
       child: Scaffold(
-        appBar: AppBar(title: const Text('Lab 04 — State')),
+        appBar: AppBar(
+          title: const Text('Lab 04 — State'),
+          actions: [
+            TextButton(
+              onPressed: () => _handleLogout(context),
+              child: const Text('Logout'),
+            ),
+          ],
+        ),
         body: Center(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
