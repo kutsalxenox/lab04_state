@@ -3,11 +3,50 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:lab04_state/main.dart';
 
+Future<void> loginAsAdmin(WidgetTester tester) async {
+  await tester.enterText(find.byType(TextField).at(0), 'admin');
+  await tester.enterText(find.byType(TextField).at(1), 'admin123');
+  await tester.tap(find.widgetWithText(ElevatedButton, 'Login'));
+  await tester.pumpAndSettle();
+}
+
 void main() {
+  testWidgets('Login screen validates errors and authenticates user', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(const MyApp());
+
+    expect(find.text('Username'), findsOneWidget);
+    expect(find.text('Password'), findsOneWidget);
+    expect(find.widgetWithText(ElevatedButton, 'Login'), findsOneWidget);
+
+    await tester.tap(find.widgetWithText(ElevatedButton, 'Login'));
+    await tester.pump();
+
+    expect(find.text('Please enter username and password'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField).at(0), 'wrong');
+    await tester.enterText(find.byType(TextField).at(1), 'wrong123');
+    await tester.tap(find.widgetWithText(ElevatedButton, 'Login'));
+    await tester.pump();
+
+    expect(find.text('Invalid username or password'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField).at(0), 'admin');
+    await tester.enterText(find.byType(TextField).at(1), 'admin123');
+    await tester.tap(find.widgetWithText(ElevatedButton, 'Login'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Lab 04 — State'), findsOneWidget);
+    expect(find.text('Login'), findsNothing);
+  });
+
   testWidgets('Home menu opens counter screen and increments correctly', (
     WidgetTester tester,
   ) async {
     await tester.pumpWidget(const MyApp());
+
+    await loginAsAdmin(tester);
 
     expect(find.text('Lab 04 — State'), findsOneWidget);
     expect(find.text('Part 2 — Counter'), findsOneWidget);
@@ -52,6 +91,8 @@ void main() {
   ) async {
     await tester.pumpWidget(const MyApp());
 
+    await loginAsAdmin(tester);
+
     await tester.tap(find.text('Part 3 — Lifecycle'));
     await tester.pumpAndSettle();
 
@@ -78,6 +119,8 @@ void main() {
     WidgetTester tester,
   ) async {
     await tester.pumpWidget(const MyApp());
+
+    await loginAsAdmin(tester);
 
     await tester.tap(find.text('Part 5 — To-Do List'));
     await tester.pumpAndSettle();
@@ -118,6 +161,8 @@ void main() {
     WidgetTester tester,
   ) async {
     await tester.pumpWidget(const MyApp());
+
+    await loginAsAdmin(tester);
 
     await tester.tap(find.byIcon(Icons.home));
     await tester.pumpAndSettle();
